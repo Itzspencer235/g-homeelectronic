@@ -1,0 +1,17 @@
+{
+  "name": "G.Home of Electronic Dashboard",
+  "short_name": "G.Home Admin",
+  "description": "Manage G.Home of Electronic orders, products and messages.",
+  "id": "/ghome/admin",
+  "start_url": "/ghome/admin",
+  "scope": "/ghome/admin",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1b3a",
+  "theme_color": "#0b1b3a",
+  "icons": [
+    { "src": "/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

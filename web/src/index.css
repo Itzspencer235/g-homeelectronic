@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* G.Home of Electronic — palette taken from the logo: sunset orange, deep navy, soft sky blue */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-impact: "Anton", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font-brand: "Anton", Impact, sans-serif;
+  --color-ink-950: #030712;
+  --color-navy-950: #060f22;
+  --color-navy-900: #0b1b3a;
+  --color-navy-800: #12295a;
+  --color-navy-700: #1b3a78;
+  --color-sky-brand: #d6e6f2;
+  --color-sky-soft: #e6f0f8;
+  /* "brand" is the logo orange (50 → 700); 600/700 are deeper so orange text stays readable on white */
+  --color-brand-50: #fff5e8;
+  --color-brand-100: #ffe5c2;
+  --color-brand-300: #fbc47f;
+  --color-brand-400: #f7a845;
+  --color-brand-500: #f0932b;
+  --color-brand-600: #cf6f0e;
+  --color-brand-700: #a85708;
+  --color-cyan-glow: #7cc4ee;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+}
+
+:root { --hdr: 73px; --edge: #0b1b3a; }
+@media (min-width: 1024px) { :root { --hdr: 121px; } }
+html { scroll-behavior: smooth; overflow-x: clip; }
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+/* Phones zoom in on any text box under 16px; keep them at 16px so the page never jumps. */
+@media (max-width: 639px) { input, select, textarea { font-size: 16px !important; } }
+html.lock-scroll, html.lock-scroll body { overflow: hidden; overscroll-behavior: none; }
+/* AI chat open on a phone: freeze the page behind it and hide the floating buttons. */
+@media (max-width: 639px) {
+  html.chat-open, html.chat-open body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+  html.chat-open .pulse-ring { display: none; }
+}
+body { @apply bg-sky-soft text-slate-900 antialiased; }
+/* Headlines echo the logo lettering: tall, heavy, condensed capitals */
+h1, h2 { font-family: var(--font-impact); font-weight: 400; letter-spacing: .01em; text-transform: uppercase; line-height: 1.04; }
+h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
+.font-impact { font-family: var(--font-impact); font-weight: 400; letter-spacing: .01em; text-transform: uppercase; }
+.font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy-900 px-6 py-3 text-sm font-extrabold transition duration-150 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:opacity-50 disabled:pointer-events-none; }
+@utility btn-primary { @apply btn bg-brand-500 text-navy-900 shadow-[3px_3px_0_0_#0b1b3a] hover:bg-brand-400 hover:shadow-[4px_4px_0_0_#0b1b3a]; }
+@utility btn-dark { @apply btn bg-navy-900 text-white shadow-[3px_3px_0_0_#f0932b] hover:bg-navy-800; }
+@utility btn-outline { @apply btn bg-white text-navy-900 shadow-[3px_3px_0_0_#0b1b3a] hover:bg-brand-50; }
+@utility btn-ghost { @apply btn border-white/40 bg-white/5 text-white shadow-[3px_3px_0_0_rgba(240,147,43,.9)] hover:bg-white/15; }
+@utility btn-whatsapp { @apply btn bg-[#25D366] text-navy-900 shadow-[3px_3px_0_0_#0b1b3a] hover:bg-[#3ee07b]; }
+@utility input { @apply w-full rounded-xl border-2 border-navy-900/20 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+@utility label { @apply mb-1.5 block text-sm font-bold text-navy-900; }
+@utility card { @apply rounded-2xl border-2 border-navy-900/10 bg-white shadow-[4px_4px_0_0_rgba(11,27,58,.10)]; }
+@utility eyebrow { @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.2em] text-brand-600; }
+@utility hero-grid {
+  background-image: linear-gradient(rgba(214,230,242,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(214,230,242,.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+@utility glow-text { @apply bg-gradient-to-r from-brand-400 via-amber-300 to-yellow-200 bg-clip-text text-transparent; }
+/* Extruded "3D" lettering like the logo: a navy block shadow stepping down-right */
+@utility extrude { text-shadow: 1px 1px 0 #0b1b3a, 2px 2px 0 #0b1b3a, 3px 3px 0 #0b1b3a, 4px 4px 0 #0b1b3a, 5px 5px 0 #0b1b3a, 6px 6px 0 #0b1b3a; }
+@utility extrude-orange { text-shadow: 1px 1px 0 #cf6f0e, 2px 2px 0 #cf6f0e, 3px 3px 0 #cf6f0e, 4px 4px 0 #cf6f0e, 5px 5px 0 #a85708, 6px 6px 0 #a85708; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+.reveal-up { transform: translateY(36px); }
+.reveal-left { transform: translateX(-48px); }
+.reveal-right { transform: translateX(48px); }
+.reveal-zoom { transform: scale(.92); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Floating devices */
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+.float-slow { animation: float 7s ease-in-out infinite; }
+.float-mid { animation: float 5.5s ease-in-out infinite; }
+
+/* Scrolling ticker */
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee { animation: marquee 32s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.marquee-photos { animation: marquee 45s linear infinite; }
+.marquee-photos.reverse { animation-direction: reverse; }
+.marquee-photos:hover { animation-play-state: paused; }
+
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55) } 80%,100% { box-shadow: 0 0 0 18px rgba(37,211,102,0) } }
+.pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
