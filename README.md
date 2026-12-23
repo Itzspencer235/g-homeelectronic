@@ -24,7 +24,7 @@ Contact details live in the `settings` table (phone, WhatsApp, address, hours) a
 
 ## Setting up the database (new Supabase project)
 
-The project is not connected yet. When the new Supabase account is ready:
+The Supabase project **g-home-electronic** (`qwxqjbggvqvxgikfmmtm`, eu-west-1) is already created, with the schema applied and the `storefront` function deployed. To set up a fresh project instead:
 
 1. Create a project, then **SQL Editor** → paste `supabase/setup.sql` → **Run** (once).
 2. **Edge Functions** → deploy `supabase/functions/storefront/index.ts` as `storefront` with **Verify JWT** turned off (the function checks admins itself).
@@ -33,7 +33,7 @@ The project is not connected yet. When the new Supabase account is ready:
 5. Add the admin email addresses to the `admins` table.
 6. Netlify environment variables (same names as `web/.env.example`): `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_CLOUDINARY_CLOUD_NAME` → trigger a deploy.
 
-No Supabase address or key is stored in this repository. Until the variables are set, the site cannot load data.
+`web/.env.example` holds this project's public URL and publishable key (safe in the browser). Secrets (Brevo, Gemini, Cloudinary secret) are never stored in the repository; add them as Edge Function secrets.
 
 ## Run locally
 
