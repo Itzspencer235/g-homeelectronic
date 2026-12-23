@@ -7,8 +7,8 @@ import { homePage, productPage, type SeoProduct } from '../lib/seo.ts'
 declare const Netlify: { env: { get(name: string): string | undefined } }
 
 // Public values come from the Netlify environment variables (same names as web/.env.example).
-const SUPABASE_URL = Netlify.env.get('VITE_SUPABASE_URL') ?? ''
-const SUPABASE_KEY = Netlify.env.get('VITE_SUPABASE_PUBLISHABLE_KEY') ?? ''
+const SUPABASE_URL = Netlify.env.get('VITE_SUPABASE_URL') || 'https://qwxqjbggvqvxgikfmmtm.supabase.co'
+const SUPABASE_KEY = Netlify.env.get('VITE_SUPABASE_PUBLISHABLE_KEY') || 'sb_publishable_9ZdFMG98L7PfPKK1J4JURw_Hw4zRJm2'
 const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
 
 async function rest<T>(path: string): Promise<T | undefined> {

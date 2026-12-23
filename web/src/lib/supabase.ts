@@ -1,8 +1,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { demoClient } from './demo'
 
-export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string
-const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string
+// Public values (safe in the browser). Netlify variables override them; the defaults keep the site working if the variables are missing.
+export const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string) || 'https://qwxqjbggvqvxgikfmmtm.supabase.co'
+const KEY = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string) || 'sb_publishable_9ZdFMG98L7PfPKK1J4JURw_Hw4zRJm2'
 
 export const IS_DEMO = import.meta.env.VITE_DEMO === '1'
 export const supabase: SupabaseClient = IS_DEMO ? demoClient : createClient(SUPABASE_URL, KEY)

@@ -2,7 +2,7 @@ import type { Config } from 'https://edge.netlify.com'
 
 // Same-site copy of a product photo, so the admin's browser can attach it when sharing (no CORS problems).
 declare const Netlify: { env: { get(name: string): string | undefined } }
-const SUPABASE_HOST = (() => { try { return new URL(Netlify.env.get('VITE_SUPABASE_URL') ?? '').hostname } catch { return '' } })()
+const SUPABASE_HOST = (() => { try { return new URL(Netlify.env.get('VITE_SUPABASE_URL') || 'https://qwxqjbggvqvxgikfmmtm.supabase.co').hostname } catch { return '' } })()
 const ok = (u: URL) => u.protocol === 'https:' && (u.hostname === 'res.cloudinary.com' || (SUPABASE_HOST !== '' && u.hostname === SUPABASE_HOST && u.pathname.startsWith('/storage/v1/object/public/product-images/')))
 
 export default async (req: Request) => {
