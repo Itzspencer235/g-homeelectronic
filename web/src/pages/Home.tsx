@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BadgeCheck, Banknote, Car, Clock, Headphones, KeyRound, Laptop, MessageCircle, Mouse, ShieldCheck, Smartphone, Speaker, Truck } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Banknote, Car, Clock, Headphones, KeyRound, Laptop, MessageCircle, Monitor, Mouse, ShieldCheck, Smartphone, Speaker, Truck } from 'lucide-react'
 import { supabase, PRODUCT_SELECT, type Product } from '../lib/supabase'
 import { useT } from '../lib/i18n'
 import { useStore } from '../lib/store'
@@ -30,7 +30,7 @@ function Hero() {
               <span className="extrude-orange text-brand-500">{tr('with technology')}</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg font-medium text-navy-800">
-              {tr('Laptops, phones, JBL speakers and accessories. We also buy your used gadgets at a fair price, sell and buy cars, and rent cars out.')}
+              {tr('Laptops, phones, JBL speakers and accessories — new and used, at fair prices. We also buy your used gadgets.')}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/shop" className="btn-primary !px-7 !py-3.5 text-base">{tr('Shop now')} <ArrowRight className="h-5 w-5" /></Link>
@@ -45,7 +45,7 @@ function Hero() {
             <img src={asset('logo-full.webp')} alt="G.Home of Electronic" className="w-full rounded-[1.5rem]" />
           </div>
           <span className="absolute -left-3 -top-4 rotate-[-6deg] rounded-lg border-2 border-navy-900 bg-brand-500 px-3 py-1.5 text-xs font-extrabold uppercase text-navy-900 shadow-[3px_3px_0_0_#0b1b3a]">{tr('We buy used gadgets')}</span>
-          <span className="absolute -bottom-4 -right-2 rotate-[4deg] rounded-lg border-2 border-navy-900 bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-navy-900 shadow-[3px_3px_0_0_#0b1b3a]">{tr('Cars · Rentals · Gadgets')}</span>
+          <span className="absolute -bottom-4 -right-2 rotate-[4deg] rounded-lg border-2 border-navy-900 bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-navy-900 shadow-[3px_3px_0_0_#0b1b3a]">{tr('Laptops · Phones · Speakers')}</span>
         </Reveal>
       </div>
     </section>
@@ -79,8 +79,8 @@ const TILES = [
   { to: '/shop?category=phones', icon: Smartphone, label: 'Phones', d: 'Smartphones and tablets', tone: 'bg-navy-900 text-white' },
   { to: '/shop?q=JBL', icon: Speaker, label: 'JBL Speakers', d: 'Loud, clear, built to last', tone: 'bg-brand-500 text-navy-900' },
   { to: '/shop?category=accessories', icon: Mouse, label: 'Accessories', d: 'Chargers, cases, mice, cables', tone: 'bg-white text-navy-900' },
-  { to: '/cars', icon: Car, label: 'Cars for sale', d: 'Browse cars with photos and prices', tone: 'bg-navy-900 text-white' },
-  { to: '/rentals', icon: KeyRound, label: 'Car rental', d: 'Pick your car and your dates', tone: 'bg-brand-500 text-navy-900' },
+  { to: '/shop?category=desktops', icon: Monitor, label: 'Desktops & Monitors', d: 'Computers, screens and more', tone: 'bg-navy-900 text-white' },
+  { to: '/sell', icon: Banknote, label: 'Sell your gadget', d: 'Get a fair quote for your used device', tone: 'bg-brand-500 text-navy-900' },
 ]
 
 function Tiles() {
@@ -121,12 +121,37 @@ function BuyBanner() {
           <div className="pointer-events-none absolute -right-20 -top-24 h-[22rem] w-[22rem] rounded-full border-[56px] border-brand-500" />
           <div className="relative max-w-2xl">
             <p className="inline-block rounded-md bg-brand-500 px-3 py-1 text-xs font-extrabold uppercase tracking-[.2em] text-navy-900">{tr('Sell to us')}</p>
-            <h2 className="extrude-orange mt-4 text-4xl sm:text-6xl">{tr('We buy your used gadgets & cars')}</h2>
-            <p className="mt-5 max-w-xl text-lg text-sky-brand">{tr('Laptops, phones, speakers, cars. Send photos, tell us what you have, and get a fair price quote on WhatsApp.')}</p>
+            <h2 className="extrude-orange mt-4 text-4xl sm:text-6xl">{tr('We buy your used gadgets')}</h2>
+            <p className="mt-5 max-w-xl text-lg text-sky-brand">{tr('Laptops, phones, speakers and more. Send photos, tell us what you have, and get a fair price quote on WhatsApp.')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/sell" className="btn-primary !py-3.5 text-base">{tr('Get a quote')} <ArrowRight className="h-5 w-5" /></Link>
               <a href={waLink(settings.whatsapp, 'Hello G.Home of Electronic, I want to sell: ')} target="_blank" rel="noreferrer" className="btn-ghost !py-3.5 text-base"><MessageCircle className="h-5 w-5" /> {tr('Chat on WhatsApp')}</a>
             </div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+
+/** Small strip: cars are a side service next to the electronics shop. */
+function CarsStrip() {
+  const tr = useT()
+  return (
+    <section className="container-x pb-6 pt-2">
+      <Reveal>
+        <div className="flex flex-col gap-5 rounded-2xl border-4 border-navy-900 bg-white p-6 shadow-[6px_6px_0_0_#0b1b3a] sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="flex items-start gap-4">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border-2 border-navy-900 bg-brand-500 text-navy-900 shadow-[3px_3px_0_0_#0b1b3a]"><Car className="h-7 w-7" /></span>
+            <div>
+              <p className="eyebrow">{tr('Also from G.Home')}</p>
+              <h2 className="mt-1 text-2xl text-navy-900 sm:text-3xl">{tr('Cars for sale and car rental')}</h2>
+              <p className="mt-1 text-slate-600">{tr('Need a car? We also sell cars and rent them out in Kigali.')}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/cars" className="btn-dark">{tr('Cars for sale')}</Link>
+            <Link to="/rentals" className="btn-outline"><KeyRound className="h-4 w-4" /> {tr('Car rental')}</Link>
           </div>
         </div>
       </Reveal>
@@ -167,7 +192,7 @@ function Ticker() {
 function HowItWorks() {
   const tr = useT()
   const steps = [
-    { i: Headphones, t: 'Pick or ask', d: 'Browse the shop, cars and rentals, or message us what you need.' },
+    { i: Headphones, t: 'Pick or ask', d: 'Browse the shop or message us what you need.' },
     { i: MessageCircle, t: 'Confirm on WhatsApp', d: 'We reply with photos, prices and availability, any time of day.' },
     { i: BadgeCheck, t: 'Collect or get delivery', d: 'Pick it up at KN 84 Street or have it brought to you in Kigali.' },
   ]
@@ -234,10 +259,11 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <Tiles />
-      <BuyBanner />
       <ProductRow eyebrow={tr('Hand-picked')} title={tr('Featured products')} items={featured} ratings={ratings} />
       <Ticker />
       <ProductRow eyebrow={tr('Just in')} title={tr('New arrivals')} items={latest} ratings={ratings} />
+      <BuyBanner />
+      <CarsStrip />
       <HowItWorks />
       <Cta />
     </>

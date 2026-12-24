@@ -37,7 +37,7 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
       <img src={asset('logo-mark.webp')} alt="" className={`rounded-xl border-2 border-navy-900 object-cover shadow-[2px_2px_0_0_#0b1b3a] ${compact ? 'h-9 w-9' : 'h-11 w-11 sm:h-12 sm:w-12'}`} />
       <span className="leading-none">
         <span className={`block font-impact text-[22px] sm:text-[26px] ${light ? 'text-white' : 'text-navy-900'}`}>G.HOME<span className={light ? 'text-brand-400' : 'text-brand-500'}> OF ELECTRONIC</span></span>
-        <span className={`mt-1 block text-[9px] font-bold uppercase tracking-[.28em] ${light ? 'text-sky-brand' : 'text-slate-500'}`}>{tr('Laptops · Phones · Cars')}</span>
+        <span className={`mt-1 block text-[9px] font-bold uppercase tracking-[.28em] ${light ? 'text-sky-brand' : 'text-slate-500'}`}>{tr('Laptops · Phones · Speakers')}</span>
       </span>
     </Link>
   )

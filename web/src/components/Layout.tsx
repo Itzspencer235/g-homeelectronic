@@ -13,13 +13,13 @@ import { useInstall } from '../lib/pwa'
 
 const NAV = [
   { to: '/shop', label: 'Shop' },
-  { to: '/cars', label: 'Cars' },
-  { to: '/rentals', label: 'Car rental' },
-  { to: '/sell', label: 'Sell to us' },
   { to: '/request', label: 'Request a product' },
+  { to: '/sell', label: 'Sell to us' },
   { to: '/about', label: 'About' },
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
+  { to: '/cars', label: 'Cars' },
+  { to: '/rentals', label: 'Car rental' },
 ]
 
 /** Name of the shop's Facebook page (shown as text; no link until the owner shares the page address). */

@@ -73,7 +73,7 @@ export function productPage(html: string, p: SeoProduct, origin: string, now = D
 export type SeoShop = { phone?: string; address?: string; instagram?: string; email?: string }
 
 export function homePage(html: string, origin: string, shop: SeoShop = {}): string {
-  const title = 'G.Home of Electronic — Laptops, phones, cars & more in Kigali, Rwanda'
+  const title = 'G.Home of Electronic — Laptops, phones & electronics in Kigali, Rwanda'
   const desc = 'Laptops, phones, JBL speakers and accessories in Kigali. We buy used gadgets at a fair price, and sell, buy and rent cars. Open 24 hours. Order online or on WhatsApp.'
   const ld = {
     '@context': 'https://schema.org', '@type': 'Store', name: 'G.Home of Electronic', url: origin, image: `${origin}/og-default.jpg`, logo: `${origin}/favicon.png`,

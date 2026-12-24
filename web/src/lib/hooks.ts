@@ -15,6 +15,6 @@ export function useRatings() {
 
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} | G.Home of Electronic` : 'G.Home of Electronic — Laptops, phones, cars & more in Kigali'
+    document.title = title ? `${title} | G.Home of Electronic` : 'G.Home of Electronic — Laptops, phones & electronics in Kigali'
   }, [title])
 }
