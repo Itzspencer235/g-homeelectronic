@@ -61,7 +61,7 @@ export default function Assistant() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? tr('Close AI assistant') : tr('Open AI assistant')}
-        className={`fixed bottom-24 right-5 z-40 ${open ? 'hidden sm:flex' : 'flex'} items-center gap-2 rounded-2xl border-2 border-navy-900 bg-navy-900 py-3 pl-4 pr-5 font-extrabold text-white shadow-[4px_4px_0_0_#f0932b] transition hover:scale-105`}
+        className={`fixed bottom-24 right-5 z-40 ${open ? 'hidden sm:flex' : 'flex'} items-center gap-2 rounded-full bg-navy-900 py-3 pl-4 pr-5 font-semibold text-white shadow-lg shadow-navy-900/30 transition hover:scale-105`}
       >
         {open ? <X className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
         <span className="hidden sm:inline">{open ? tr('Close') : tr('Ask AI')}</span>
@@ -72,7 +72,7 @@ export default function Assistant() {
           className="fixed inset-x-0 top-0 z-[60] flex h-[var(--chat-h,100dvh)] w-full flex-col overflow-hidden bg-white overscroll-contain sm:inset-x-auto sm:top-auto sm:bottom-40 sm:right-5 sm:h-[min(620px,calc(100dvh-12rem))] sm:w-[400px] sm:rounded-3xl sm:border sm:border-slate-200 sm:shadow-2xl sm:shadow-navy-900/30"
         >
           <div className="flex items-center gap-3 bg-navy-950 px-5 py-4 text-white">
-            <span className="grid h-10 w-10 place-items-center rounded-xl border-2 border-navy-900 bg-brand-500 text-navy-900"><Sparkles className="h-5 w-5" /></span>
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-300 text-navy-900"><Sparkles className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1"><p className="font-display font-semibold">{tr('G.Home of Electronic AI')}</p><p className="truncate text-xs text-slate-400">{tr('Powered by Gemini · suggestions from our stock')}</p></div>
             <button onClick={() => setOpen(false)} aria-label={tr('Close')} className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10"><X className="h-5 w-5" /></button>
           </div>

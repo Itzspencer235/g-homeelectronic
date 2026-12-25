@@ -28,10 +28,10 @@ const FACEBOOK_NAME = 'G. Home of Electronics and service'
 function LangSwitch({ dark = false }: { dark?: boolean }) {
   const { lang, setLang } = useI18n()
   return (
-    <div role="group" aria-label="Language" className={`flex items-center rounded-full p-0.5 text-xs font-bold ${dark ? 'bg-white/10' : 'bg-sky-soft border-2 border-navy-900/10'}`}>
+    <div role="group" aria-label="Language" className={`flex items-center rounded-full p-0.5 text-xs font-bold ${dark ? 'bg-white/10' : 'bg-oat-100 border border-oat-200'}`}>
       {LANGS.map((l) => (
         <button key={l.code} onClick={() => setLang(l.code)} title={l.label} aria-pressed={lang === l.code}
-          className={`rounded-full px-2.5 py-1.5 transition ${lang === l.code ? (dark ? 'bg-brand-500 text-navy-900' : 'bg-navy-900 text-white') : dark ? 'text-sky-brand hover:text-white' : 'text-slate-500 hover:text-navy-900'}`}>
+          className={`rounded-full px-2.5 py-1.5 transition ${lang === l.code ? (dark ? 'bg-brand-300 text-navy-900' : 'bg-navy-900 text-white') : dark ? 'text-sky-brand hover:text-white' : 'text-slate-500 hover:text-navy-900'}`}>
           {l.short}
         </button>
       ))}
@@ -70,18 +70,18 @@ function Header() {
       <div className="bg-navy-950 text-xs font-semibold text-sky-brand">
         <div className="container-x flex items-center justify-center gap-x-5 gap-y-1 py-1.5 sm:justify-between">
           <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-green-400" /> {tr(settings.hours)}</span>
-          <span className="hidden items-center gap-1.5 sm:flex"><MapPin className="h-3.5 w-3.5 text-brand-400" /> {settings.address}</span>
-          <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="hidden items-center gap-1.5 hover:text-white md:flex"><Phone className="h-3.5 w-3.5 text-brand-400" /> {settings.phone}</a>
+          <span className="hidden items-center gap-1.5 sm:flex"><MapPin className="h-3.5 w-3.5 text-brand-300" /> {settings.address}</span>
+          <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="hidden items-center gap-1.5 hover:text-white md:flex"><Phone className="h-3.5 w-3.5 text-brand-300" /> {settings.phone}</a>
         </div>
       </div>
       {settings.announcement && (
-        <div className="bg-brand-500 text-center text-xs font-bold text-navy-900">
+        <div className="bg-brand-100 text-center text-xs font-semibold text-navy-800">
           <div className="container-x flex items-center justify-center gap-2 py-1.5">
             <CheckCircle2 className="h-3.5 w-3.5" /> {tr(settings.announcement)}
           </div>
         </div>
       )}
-      <div className={`border-b-4 border-brand-500 bg-white transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_-12px_rgba(11,27,58,.35)]' : ''}`}>
+      <div className={`border-b border-oat-200 bg-white/90 backdrop-blur transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_-14px_rgba(60,40,20,.3)]' : ''}`}>
         <div className="container-x flex h-[68px] items-center gap-4">
           <Logo />
           <form onSubmit={submit} className="relative mx-4 hidden flex-1 md:block lg:mx-8">
@@ -91,7 +91,7 @@ function Header() {
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             <div className="mr-1 hidden sm:block"><LangSwitch /></div>
             {isAdmin && (
-              <Link to={ADMIN} className="mr-1 hidden h-10 items-center gap-1.5 rounded-xl border-2 border-navy-900 bg-navy-900 px-4 text-sm font-bold text-white hover:bg-navy-800 md:flex">
+              <Link to={ADMIN} className="mr-1 hidden h-10 items-center gap-1.5 rounded-full bg-navy-900 px-4 text-sm font-semibold text-white hover:bg-navy-800 md:flex">
                 <LayoutDashboard className="h-4 w-4" /> {tr('Staff dashboard')}
               </Link>
             )}
@@ -107,25 +107,25 @@ function Header() {
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-navy-900">{cartCount}</span>}
             </Link>
-            <button onClick={() => setOpen((o) => !o)} className="grid h-11 w-11 place-items-center rounded-xl border-2 border-navy-900 bg-brand-500 text-navy-900 shadow-[2px_2px_0_0_#0b1b3a] lg:hidden" aria-label={tr('Menu')}>
+            <button onClick={() => setOpen((o) => !o)} className="grid h-11 w-11 place-items-center rounded-xl bg-navy-900 text-white lg:hidden" aria-label={tr('Menu')}>
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
-        <nav className="hidden bg-navy-900 lg:block">
+        <nav className="hidden border-t border-oat-100 bg-white/90 backdrop-blur lg:block">
           <div className="container-x flex h-12 items-center gap-1">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => `relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-extrabold uppercase tracking-wide transition ${isActive ? 'bg-brand-500 text-navy-900' : 'text-white hover:bg-white/10 hover:text-brand-400'}`}>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => `relative whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition ${isActive ? 'bg-navy-900 text-white' : 'text-slate-600 hover:bg-oat-100 hover:text-navy-900'}`}>
                 {tr(n.label)}
               </NavLink>
             ))}
-            <NavLink to="/track" className={({ isActive }) => `ml-auto hidden items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-bold transition xl:flex ${isActive ? 'bg-brand-500 text-navy-900' : 'text-sky-brand hover:text-white'}`}><PackageSearch className="h-4 w-4 text-brand-400" /> {tr('Track order')}</NavLink>
+            <NavLink to="/track" className={({ isActive }) => `ml-auto hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition xl:flex ${isActive ? 'bg-navy-900 text-white' : 'text-slate-500 hover:text-navy-900'}`}><PackageSearch className="h-4 w-4 text-brand-600" /> {tr('Track order')}</NavLink>
           </div>
         </nav>
       </div>
       </div>
       {open && (
-        <div className="max-h-[calc(100svh-120px)] overflow-y-auto border-b-4 border-brand-500 bg-white shadow-xl lg:hidden">
+        <div className="max-h-[calc(100svh-120px)] overflow-y-auto border-b border-oat-200 bg-white shadow-xl lg:hidden">
           <div className="container-x space-y-1 py-4">
             <div className="mb-3 flex items-center justify-between sm:hidden"><span className="text-sm font-semibold text-slate-500">{tr('Language')}</span><LangSwitch /></div>
             <form onSubmit={submit} className="relative mb-3 md:hidden">
@@ -133,7 +133,7 @@ function Header() {
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Search products…')} className="input pl-11" />
             </form>
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => `block rounded-xl px-4 py-3 font-extrabold uppercase tracking-wide ${isActive ? 'bg-brand-500 text-navy-900' : 'text-navy-900 hover:bg-brand-50'}`}>{tr(n.label)}</NavLink>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => `block rounded-xl px-4 py-3 font-semibold ${isActive ? 'bg-navy-900 text-white' : 'text-navy-900 hover:bg-oat-100'}`}>{tr(n.label)}</NavLink>
             ))}
             <NavLink to="/track" className="flex items-center gap-2 rounded-xl px-4 py-3 font-bold text-navy-900 hover:bg-brand-50"><PackageSearch className="h-4 w-4" /> {tr('Track order')}</NavLink>
             <NavLink to="/account" className="flex items-center gap-2 rounded-xl px-4 py-3 font-bold text-navy-900 hover:bg-brand-50"><User className="h-4 w-4" /> {session ? tr('My account') : tr('Sign in')}</NavLink>
@@ -172,16 +172,16 @@ function InstallApp({ className }: { className: string }) {
 function Footer() {
   const tr = useT()
   const { settings } = useStore()
-  const link = 'hover:text-brand-400'
+  const link = 'hover:text-brand-300'
   return (
-    <footer className="relative mt-24 overflow-hidden border-t-8 border-brand-500 bg-navy-900 text-sky-brand">
+    <footer className="relative mt-24 overflow-hidden bg-navy-900 text-sky-brand">
       <div className="hero-grid absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute -bottom-40 -right-32 h-[24rem] w-[24rem] rounded-full border-[48px] border-brand-500/20" />
+      <div className="pointer-events-none absolute -bottom-40 -right-32 h-[24rem] w-[24rem] rounded-full border-[48px] border-brand-300/10" />
       <div className="container-x relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo light />
           <p className="mt-5 text-sm leading-relaxed">{tr('Laptops, phones, JBL speakers and accessories, used-gadget buy-back, cars for sale and car rental, all in Kigali.')}</p>
-          <p className="mt-3 font-impact text-lg text-brand-400">{tr('All we do is make life easier with technology.')}</p>
+          <p className="mt-3 font-display text-lg font-semibold text-brand-300">{tr('All we do is make life easier with technology.')}</p>
           <div className="mt-5 flex gap-2">
             <a href={waLink(settings.whatsapp, 'Hello G.Home of Electronic!')} target="_blank" rel="noreferrer" aria-label={tr('WhatsApp')} className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 hover:bg-[#25D366] hover:text-navy-900"><MessageCircle className="h-4 w-4" /></a>
             {settings.instagram && <a href={`https://instagram.com/${settings.instagram}`} target="_blank" rel="noreferrer" aria-label={tr('Instagram')} className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 hover:bg-brand-500 hover:text-navy-900"><Instagram className="h-4 w-4" /></a>}
@@ -189,7 +189,7 @@ function Footer() {
           </div>
         </div>
         <div>
-          <h3 className="font-impact text-lg uppercase tracking-wide text-white">{tr('Shop')}</h3>
+          <h3 className="font-display text-base font-bold text-white">{tr('Shop')}</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link to="/shop?category=laptops" className={link}>{tr('Laptops')}</Link></li>
             <li><Link to="/shop?category=phones" className={link}>{tr('Phones & Tablets')}</Link></li>
@@ -200,7 +200,7 @@ function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="font-impact text-lg uppercase tracking-wide text-white">{tr('Company')}</h3>
+          <h3 className="font-display text-base font-bold text-white">{tr('Company')}</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link to="/sell" className={link}>{tr('Sell to us')}</Link></li>
             <li><Link to="/request" className={link}>{tr('Request a product')}</Link></li>
@@ -210,17 +210,17 @@ function Footer() {
             <li><Link to="/contact" className={link}>{tr('Contact')}</Link></li>
             <li><Link to="/account" className={link}>{tr('My account')}</Link></li>
             <li><Link to="/wishlist" className={link}>{tr('Wishlist')}</Link></li>
-            <li><InstallApp className="flex items-center gap-2 hover:text-brand-400" /></li>
+            <li><InstallApp className="flex items-center gap-2 hover:text-brand-300" /></li>
           </ul>
         </div>
         <div>
-          <h3 className="font-impact text-lg uppercase tracking-wide text-white">{tr('Visit us')}</h3>
+          <h3 className="font-display text-base font-bold text-white">{tr('Visit us')}</h3>
           <ul className="mt-4 space-y-3.5 text-sm">
-            <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />{settings.address}</li>
-            <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" /><a href={`tel:${settings.phone.replace(/\s/g, '')}`} className={link}>{settings.phone}</a></li>
-            <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />{tr(settings.hours)}</li>
-            <li className="flex gap-3"><FacebookIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />{FACEBOOK_NAME}</li>
-            {settings.email && <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" /><a href={`mailto:${settings.email}`} className={`break-all ${link}`}>{settings.email}</a></li>}
+            <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />{settings.address}</li>
+            <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /><a href={`tel:${settings.phone.replace(/\s/g, '')}`} className={link}>{settings.phone}</a></li>
+            <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />{tr(settings.hours)}</li>
+            <li className="flex gap-3"><FacebookIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />{FACEBOOK_NAME}</li>
+            {settings.email && <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /><a href={`mailto:${settings.email}`} className={`break-all ${link}`}>{settings.email}</a></li>}
           </ul>
         </div>
       </div>
@@ -249,13 +249,13 @@ export default function Layout() {
       <a
         href={waLink(settings.whatsapp, 'Hello G.Home of Electronic, I would like some help.')}
         target="_blank" rel="noreferrer" aria-label={tr('Chat on WhatsApp')}
-        className="pulse-ring fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-2xl border-2 border-navy-900 bg-[#25D366] py-3 pl-4 pr-5 font-extrabold text-navy-900 shadow-[4px_4px_0_0_#0b1b3a] transition hover:scale-105"
+        className="pulse-ring fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] py-3 pl-4 pr-5 font-semibold text-white shadow-lg shadow-green-700/30 transition hover:scale-105"
       >
-        <svg viewBox="0 0 24 24" className="h-6 w-6 fill-navy-900"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z" /></svg>
+        <svg viewBox="0 0 24 24" className="h-6 w-6 fill-white"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z" /></svg>
         <span className="hidden sm:inline">{tr('WhatsApp us')}</span>
       </a>
       {toast && (
-        <div className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-xl border-2 border-brand-500 bg-navy-900 px-5 py-3 text-sm font-bold text-white shadow-2xl">
+        <div className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-2xl">
           <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-green-400" />{toast}</span>
         </div>
       )}

@@ -8,17 +8,17 @@ function Screen({ id, x, y, w, h, r = 4 }: { id: string; x: number; y: number; w
     <g>
       <defs>
         <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0a1a3f" />
-          <stop offset=".55" stopColor="#1544b8" />
-          <stop offset="1" stopColor="#38bdf8" />
+          <stop offset="0" stopColor="#0b1b3a" />
+          <stop offset=".55" stopColor="#4a3560" />
+          <stop offset="1" stopColor="#e8a99d" />
         </linearGradient>
         <clipPath id={`${id}c`}><rect x={x} y={y} width={w} height={h} rx={r} /></clipPath>
       </defs>
       <rect x={x} y={y} width={w} height={h} rx={r} fill={`url(#${id}s)`} />
       <g clipPath={`url(#${id}c)`} fill="none" strokeLinecap="round">
-        <path d={`M${x - 10} ${y + h * 0.72} C${x + w * 0.25} ${y + h * 0.45} ${x + w * 0.55} ${y + h * 0.95} ${x + w + 10} ${y + h * 0.5}`} stroke="#7dd3fc" strokeOpacity=".7" strokeWidth={h * 0.025} />
-        <path d={`M${x - 10} ${y + h * 0.8} C${x + w * 0.3} ${y + h * 0.55} ${x + w * 0.6} ${y + h} ${x + w + 10} ${y + h * 0.62}`} stroke="#e0f2fe" strokeOpacity=".35" strokeWidth={h * 0.012} />
-        <path d={`M${x - 10} ${y + h * 0.62} C${x + w * 0.2} ${y + h * 0.4} ${x + w * 0.5} ${y + h * 0.85} ${x + w + 10} ${y + h * 0.38}`} stroke="#60a5fa" strokeOpacity=".45" strokeWidth={h * 0.04} />
+        <path d={`M${x - 10} ${y + h * 0.72} C${x + w * 0.25} ${y + h * 0.45} ${x + w * 0.55} ${y + h * 0.95} ${x + w + 10} ${y + h * 0.5}`} stroke="#f6d9d0" strokeOpacity=".7" strokeWidth={h * 0.025} />
+        <path d={`M${x - 10} ${y + h * 0.8} C${x + w * 0.3} ${y + h * 0.55} ${x + w * 0.6} ${y + h} ${x + w + 10} ${y + h * 0.62}`} stroke="#fff1ea" strokeOpacity=".35" strokeWidth={h * 0.012} />
+        <path d={`M${x - 10} ${y + h * 0.62} C${x + w * 0.2} ${y + h * 0.4} ${x + w * 0.5} ${y + h * 0.85} ${x + w + 10} ${y + h * 0.38}`} stroke="#e3a196" strokeOpacity=".45" strokeWidth={h * 0.04} />
         <path d={`M${x} ${y} L${x + w * 0.42} ${y} L${x + w * 0.18} ${y + h} L${x} ${y + h} Z`} fill="#ffffff" fillOpacity=".06" stroke="none" />
       </g>
     </g>
@@ -131,7 +131,7 @@ export function TowerArt({ className }: P) {
           {[0, 60, 120, 180, 240, 300].map((a) => (
             <path key={a} d={`M110 ${cy} q14 -10 30 -6`} stroke="#93c5fd" strokeOpacity=".55" strokeWidth="6" strokeLinecap="round" fill="none" transform={`rotate(${a} 110 ${cy})`} />
           ))}
-          <circle cx="110" cy={cy} r="9" fill="#0f172a" stroke="#60a5fa" />
+          <circle cx="110" cy={cy} r="9" fill="#0f172a" stroke="#e3a196" />
         </g>
       ))}
       <path d="M22 40 L60 22" stroke="#fff" strokeOpacity=".12" strokeWidth="14" />
@@ -190,8 +190,30 @@ export function TvArt({ className }: P) {
   )
 }
 
+export function SpeakerArt({ className }: P) {
+  const id = useUid()
+  return (
+    <svg viewBox="0 0 300 190" className={className} aria-hidden="true">
+      <defs>
+        <pattern id={`${id}m`} width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="#3b4a73" /></pattern>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#24335c" /><stop offset="1" stopColor="#0b1b3a" /></linearGradient>
+      </defs>
+      <ellipse cx="150" cy="178" rx="130" ry="8" fill="#000" opacity=".25" />
+      <path d="M92 34 C92 8 208 8 208 34" fill="none" stroke="#0b1b3a" strokeWidth="9" strokeLinecap="round" />
+      <rect x="10" y="30" width="280" height="136" rx="68" fill={`url(#${id}g)`} />
+      <rect x="40" y="44" width="220" height="108" rx="54" fill={`url(#${id}m)`} />
+      <rect x="10" y="30" width="52" height="136" rx="26" fill="#e3a196" />
+      <rect x="238" y="30" width="52" height="136" rx="26" fill="#e3a196" />
+      <circle cx="36" cy="98" r="9" fill="#0b1b3a" opacity=".85" />
+      <circle cx="264" cy="98" r="9" fill="#0b1b3a" opacity=".85" />
+      <rect x="132" y="150" width="36" height="6" rx="3" fill="#f6d9d0" opacity=".8" />
+    </svg>
+  )
+}
+
 export function DeviceFor({ slug, name, className }: { slug?: string | null; name?: string; className?: string }) {
   const n = (name ?? '').toLowerCase()
+  if (n.includes('speaker') || n.includes('jbl') || n.includes('soundbar')) return <SpeakerArt className={className} />
   if (n.includes('mouse')) return <MouseArt className={className} />
   if (n.includes('keyboard')) return <KeyboardArt className={className} />
   if (n.includes('monitor') || n.includes('screen')) return <MonitorArt className={className} />
@@ -201,6 +223,7 @@ export function DeviceFor({ slug, name, className }: { slug?: string | null; nam
   switch (slug) {
     case 'desktops': return <MonitorArt className={className} />
     case 'phones': return <PhoneArt className={className} />
+    case 'audio': return <SpeakerArt className={className} />
     case 'storage': return <SsdArt className={className} />
     case 'networking': return <RouterArt className={className} />
     case 'accessories': return <KeyboardArt className={className} />

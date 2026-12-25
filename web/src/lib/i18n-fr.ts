@@ -687,4 +687,12 @@ export const fr: Record<string, string> = {
   "Also from G.Home": "Aussi chez G.Home",
   "Cars for sale and car rental": "Voitures à vendre et location de voitures",
   "Need a car? We also sell cars and rent them out in Kigali.": "Besoin d'une voiture ? Nous en vendons et en louons aussi à Kigali.",
+  "Screens and monitors": "Écrans et moniteurs",
+  "Sharp displays for work, study and play.": "Des écrans nets pour travailler, étudier et jouer.",
+  "Keyboards and mice": "Claviers et souris",
+  "Comfortable accessories that last.": "Des accessoires confortables et durables.",
+  "SSDs and storage": "SSD et stockage",
+  "Faster boot and more room for your files.": "Démarrage plus rapide et plus d'espace pour vos fichiers.",
+  "Routers and networking": "Routeurs et réseau",
+  "Stay connected at home and at the office.": "Restez connecté à la maison et au bureau.",
 }

@@ -687,4 +687,12 @@ export const rw: Record<string, string> = {
   "Also from G.Home": "Binatangwa na G.Home",
   "Cars for sale and car rental": "Imodoka zigurishwa n'ubukode bw'imodoka",
   "Need a car? We also sell cars and rent them out in Kigali.": "Ukeneye imodoka? Turazigurisha kandi tukanazikodesha i Kigali.",
+  "Screens and monitors": "Ecrans na monitor",
+  "Sharp displays for work, study and play.": "Ecrans zisobanutse z'akazi, kwiga no gukina.",
+  "Keyboards and mice": "Clavier na souris",
+  "Comfortable accessories that last.": "Ibikoresho byoroshye kandi biramba.",
+  "SSDs and storage": "SSD n'ububiko",
+  "Faster boot and more room for your files.": "Gutangira vuba n'umwanya munini w'amadosiye.",
+  "Routers and networking": "Routeri n'imiyoboro",
+  "Stay connected at home and at the office.": "Guma ku murongo mu rugo no ku kazi.",
 }

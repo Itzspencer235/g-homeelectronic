@@ -34,9 +34,9 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
   const tr = useT()
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label={tr('G.Home of Electronic home')}>
-      <img src={asset('logo-mark.webp')} alt="" className={`rounded-xl border-2 border-navy-900 object-cover shadow-[2px_2px_0_0_#0b1b3a] ${compact ? 'h-9 w-9' : 'h-11 w-11 sm:h-12 sm:w-12'}`} />
+      <img src={asset('logo-mark.webp')} alt="" className={`rounded-xl border border-oat-200 object-cover shadow-sm ${compact ? 'h-9 w-9' : 'h-11 w-11 sm:h-12 sm:w-12'}`} />
       <span className="leading-none">
-        <span className={`block font-impact text-[22px] sm:text-[26px] ${light ? 'text-white' : 'text-navy-900'}`}>G.HOME<span className={light ? 'text-brand-400' : 'text-brand-500'}> OF ELECTRONIC</span></span>
+        <span className={`block font-display text-[17px] font-extrabold leading-none tracking-tight sm:text-[19px] ${light ? 'text-white' : 'text-navy-900'}`}>G.Home<span className={light ? 'text-brand-300' : 'text-brand-600'}> of Electronic</span></span>
         <span className={`mt-1 block text-[9px] font-bold uppercase tracking-[.28em] ${light ? 'text-sky-brand' : 'text-slate-500'}`}>{tr('Laptops · Phones · Speakers')}</span>
       </span>
     </Link>
@@ -140,14 +140,14 @@ export function ProductSkeleton() {
 
 export function PageHeader({ eyebrow, title, text, art = 'laptop' }: { eyebrow: string; title: string; text?: string; art?: 'laptop' | 'monitor' | 'keyboard' | 'none' }) {
   return (
-    <section className="relative overflow-hidden border-b-4 border-brand-500 bg-navy-900 text-white">
+    <section className="relative overflow-hidden bg-navy-900 text-white">
       <div className="hero-grid absolute inset-0" />
-      {/* Big orange ring, like the "G" in the logo */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-[26rem] w-[26rem] rounded-full border-[56px] border-brand-500/90 shadow-[10px_10px_0_0_#060f22]" />
+      {/* Soft blush ring, echoing the "G" in the logo */}
+      <div className="pointer-events-none absolute -right-24 -top-24 h-[26rem] w-[26rem] rounded-full border-[56px] border-brand-300/15" />
       <div className="container-x relative grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.3fr_1fr]">
         <Reveal>
-          <p className="inline-block rounded-md bg-brand-500 px-3 py-1 text-xs font-extrabold uppercase tracking-[.2em] text-navy-900">{eyebrow}</p>
-          <h1 className="extrude-orange mt-4 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+          <p className="inline-block rounded-full bg-brand-300/15 px-3.5 py-1 text-xs font-bold uppercase tracking-[.2em] text-brand-300">{eyebrow}</p>
+          <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
           {text && <p className="mt-5 max-w-xl text-base text-sky-brand sm:text-lg">{text}</p>}
         </Reveal>
         {art !== 'none' && (
